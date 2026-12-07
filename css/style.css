@@ -2866,6 +2866,52 @@ img {
   padding-right: 3.4rem;
 }
 
+/* Problem cards: keep the dark "fix" side above everything on the front */
+.p-front {
+  z-index: 0;
+}
+
+.p-back {
+  position: relative;
+  z-index: 1;
+  padding: 1.6rem 1.75rem;
+}
+
+.p-card::after {
+  z-index: 2;
+}
+
+.p-back > * {
+  transform: none;
+  transition: opacity .3s;
+}
+
+.p-checks {
+  margin-bottom: .9rem;
+}
+
+.p-tags {
+  margin-bottom: .9rem;
+}
+
+.p-proof {
+  font-size: 1rem;
+  padding-left: .8rem;
+  border-left: 2px solid var(--red);
+}
+
+/* Front: a quiet lift on hover before the line sweeps across */
+.p-card {
+  transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s;
+}
+
+@media (hover: hover) {
+  .p-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 50px -30px rgba(20, 20, 20, .45);
+  }
+}
+
 /* ---------- Responsive ---------- */
 @media (min-width: 992px) {
   .hero {
