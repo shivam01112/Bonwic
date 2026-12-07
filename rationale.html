@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Rationale – Bonwic Free Audit Landing Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --red: #e72e40; --ink: #141414; --muted: #5f5b55; --line: #ddd6cc; --paper: #f4f0ea; }
+  * { box-sizing: border-box; }
+  body { font-family: "Schibsted Grotesk", system-ui, sans-serif; color: var(--ink); margin: 0; font-size: 14px; line-height: 1.55; background: #fff; }
+  .page { max-width: 1040px; margin: 0 auto; padding: 48px 32px 64px; }
+  h1, h2 { font-family: "Newsreader", Georgia, serif; font-weight: 500; letter-spacing: -.015em; }
+  h1 { font-size: 34px; line-height: 1.1; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 40px 0 12px; padding-top: 16px; border-top: 2px solid var(--ink); }
+  .kicker { color: var(--red); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 10px; }
+  .meta { color: var(--muted); margin: 0 0 24px; }
+  p { margin: 0 0 10px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 10px; border-bottom: 1px solid var(--line); }
+  th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--ink); }
+  td:first-child { font-weight: 700; width: 15%; }
+  td:first-child small { display: block; font-weight: 400; color: var(--muted); }
+  tr { page-break-inside: avoid; }
+  .concept { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .box { background: var(--paper); padding: 16px 18px; border-left: 3px solid var(--red); }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  .ph { background: #fff3c4; color: #6b5400; font-size: 11px; font-weight: 700; padding: 1px 5px; border-radius: 3px; }
+  .split { display: inline-block; width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+  @media (max-width: 720px) { .concept { grid-template-columns: 1fr; } table, tbody, tr, td, th { display: block; } thead { display: none; } td:first-child { width: auto; padding-top: 16px; } td { border: 0; padding: 4px 0; } tr { border-bottom: 1px solid var(--line); padding-bottom: 10px; } }
+  @media print { .page { padding: 0; } h2 { page-break-after: avoid; } }
+  @page { margin: 16mm 14mm; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<p class="kicker">UI Developer assignment · Design rationale</p>
+<h1><svg class="split" viewBox="0 0 32 32" aria-hidden="true"><path d="M15 3a13 13 0 0 0 0 26z" fill="#e72e40"/><path d="M17 3a13 13 0 0 1 0 26z" fill="#141414"/></svg>Bonwic: free-audit landing page</h1>
+<p class="meta">Files: <b>index.html</b>, <b>css/style.css</b>, <b>js/main.js</b>, <b>img/</b>. Open index.html in a browser; no build step is needed.<br>Main goal: more free-audit form submissions and calls. Second goals: more time on page, lower bounce rate.</p>
+
+<h2>The idea</h2>
+<div class="concept">
+  <div>
+    <p>The "O" in Bonwic's logo is split by a vertical red line: one half is red, the other is black. I made this the idea behind the whole page. <b>One half is Performance</b> (get found, get leads). <b>The other half is Creative</b> (look the part). Bonwic does both, and the line joins them.</p>
+    <p>Because the visual idea comes from Bonwic's own logo and not from a template, the page can only belong to Bonwic.</p>
+  </div>
+  <div class="box">
+    <ul>
+      <li><b>Hero:</b> a large split O rises behind the form and drifts slightly with the mouse. The "o" in "good" is drawn as the same split O.</li>
+      <li><b>Problem cards:</b> a red line sweeps across each card to reveal the fix.</li>
+      <li><b>Services:</b> the whole section is the O: a red half and a black half split by the red line.</li>
+      <li><b>Small details:</b> the favicon, the logo line drawing in, and the red step lines in "How it works".</li>
+      <li><b>Type:</b> Newsreader, an editorial serif close to the logo's Century Schoolbook letters, for headings, with its italic for accents. Schibsted Grotesk for body text. IBM Plex Mono for small labels, in normal case instead of the usual spaced-out capitals, which gives the page a studio, report-like feel.</li>
+      <li><b>Colour:</b> taken from the logo file (#F1503B to #E72E40), with near-black #141414 and a warm paper tone #F4F0EA.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Section-by-section rationale</h2>
+<table>
+  <thead>
+    <tr><th>Section</th><th>Why I added it</th><th>How it helps Bonwic</th><th>Key design decisions</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Sticky header</td>
+      <td>Visitors who decide halfway down the page shouldn't have to scroll back up to act.</td>
+      <td>The audit button and phone number stay on screen the whole time, so there are more calls and form starts from every scroll position.</td>
+      <td>Phone number written out (tap-to-call); one red "Get free audit" button; a 2px red bar shows reading progress; on mobile the menu opens as a full panel.</td>
+    </tr>
+    <tr>
+      <td>Hero with 2-step audit form</td>
+      <td>Visitors decide in a few seconds whether to stay. They need to see what's on offer, and what to do next, straight away.</td>
+      <td>The main lead form sits in the first screen. Step 1 asks only for low-effort details, so more people start, and once they've started, more of them finish.</td>
+      <td>Benefit-led headline. The "o" in "good" is drawn as the logo's split O, and the last word rotates through leads / calls / customers / sales. The two real testimonial results sit under the text as a red chip and a black chip. A rotating "Free audit · No obligation" stamp on the form. Step 1: website + goal chips (no typing needed). Step 2: name, phone, optional email. Indian mobile number check. Call/WhatsApp line for people who'd rather talk.</td>
+    </tr>
+    <tr>
+      <td>Client name strip</td>
+      <td>"Have they worked with businesses like mine?" Real brand names answer this quickly.</td>
+      <td>Builds trust right below the form, without taking up space with a large logo grid.</td>
+      <td>Only real brands from Bonwic's portfolio. Slow scroll that pauses on hover. Large serif names on black for contrast.</td>
+    </tr>
+    <tr>
+      <td>Problem cards <small>("Which one sounds like you?")</small></td>
+      <td>Most visitors don't know which service they need, but they do know their problem.</td>
+      <td>Visitors see their own problem, and opening a card keeps them on the page longer. Each card ends in "Audit this for me", which ticks the matching goal in the form and scrolls there, a shortcut straight to a lead. A sixth card sends anyone who doesn't fit to the chat assistant.</td>
+      <td>5 problems written in the customer's words. On hover (tap on mobile) a red line sweeps across the card, like the line through the logo's O, and opens the dark side: what we check, which real services fix it, and a client quote where one exists. Keyboard focus opens a card too. Swipeable row on mobile.</td>
+    </tr>
+    <tr>
+      <td>Services: "Two halves. One line."</td>
+      <td>"What exactly do you do?" The old page showed only 6 icons with no detail.</td>
+      <td>Shows all of Bonwic's real services and their sub-services, and makes the case for one agency doing design and marketing together. Ends with a CTA to the audit.</td>
+      <td>The section is drawn as the logo's O: a red half (Performance) and a black half (Creative), each with a curved outer edge, and the red line between them. A giant faint "A" and "B" sit behind the halves. Performance is listed first, because this is a digital-marketing page. On mobile the halves become the top and bottom of the O.</td>
+    </tr>
+    <tr>
+      <td>Selected work</td>
+      <td>"Is their work any good?" Visitors want to see it before they share their number.</td>
+      <td>Uses Bonwic's real portfolio images as proof, and labels each one so it reads as finished client work, not decoration.</td>
+      <td>Bento grid (4 columns, 2 on mobile) with brand name and type of work on each tile; the label turns red on hover. The Paingo tile keeps its brand blue so the logo isn't cropped. A visible placeholder for project results.</td>
+    </tr>
+    <tr>
+      <td>Results, in clients' words</td>
+      <td>"Did it actually work for anyone?" Numbers answer this faster than paragraphs.</td>
+      <td>The two real figures from Bonwic's testimonials (40%+ sales, 2x engagement) are shown large, then backed up by quotes from different industries. More trust means more form submissions.</td>
+      <td>A bento grid where every quote is visible at once, with no slider to click through. The two result cards (red and black, like the halves of the O) sit among the quotes, and the longest quote is the largest card. Initials avatars, split red/black, rather than stock photos. Each quote tagged with its service or industry.</td>
+    </tr>
+    <tr>
+      <td>How the free audit works</td>
+      <td>"What happens after I submit? Is there a catch?" Uncertainty stops people filling in forms.</td>
+      <td>Explains what happens next in 4 steps, so filling in the form feels low-risk. The sample report makes the free offer feel real and worth having.</td>
+      <td>A timeline whose red line fills, with the split O travelling along it, as the visitor scrolls; each step lights up when the line reaches it. It turns vertical on mobile. A sample report card clearly marked "Sample" (not real data). Bonwic's real 4-phase process, kept from the About page, shows what happens if the visitor goes on to hire them.</td>
+    </tr>
+    <tr>
+      <td>FAQ</td>
+      <td>Answers the last doubts before someone contacts Bonwic: cost, what's needed, location.</td>
+      <td>Fewer drop-offs at the decision point. Question-and-answer text also helps search. A help card beside the questions offers Call, WhatsApp and the chat assistant for anyone still unsure.</td>
+      <td>Bootstrap accordion, restyled: numbered questions, a plus that turns into a cross, and the open answer lifted onto a white card. The help card stays in view while the visitor reads. The first answer is open by default. One answer is a marked placeholder because the real response time isn't published.</td>
+    </tr>
+    <tr>
+      <td>Final CTA + contact</td>
+      <td>Visitors who read to the end are the most interested. They need a short, simple way to act.</td>
+      <td>A second chance to capture the lead (3 fields only), plus all real contact details: phone, WhatsApp, email and address with a map link. More calls and local trust.</td>
+      <td>Full red section in the brand colour, so it can't be missed. The short form is designed as an "audit ticket" with a tear-off stub, which makes the free offer feel like something to claim. It straightens when the visitor interacts with it. "free audit" in large outline type sits behind. Contact list on the left.</td>
+    </tr>
+    <tr>
+      <td>Footer</td>
+      <td>Visitors look here for legal details, social links and the full list of services.</td>
+      <td>Trust (company name, address) and better SEO through internal links to each service page.</td>
+      <td>The logo is reused from the header SVG, with its black half turned white on the dark background. Social, privacy and terms links kept.</td>
+    </tr>
+    <tr>
+      <td>Mobile action bar <small>(new)</small></td>
+      <td>On a phone, calling or messaging is quicker than filling in a form.</td>
+      <td>Call, WhatsApp and Free audit are one tap away on every screen. This should raise call volume, Bonwic's second conversion.</td>
+      <td>Fixed bar at the bottom, in easy reach of the thumb; the audit button is red. It replaces the floating WhatsApp bubble, which covered text on the old mobile page.</td>
+    </tr>
+    <tr>
+      <td>Floating call &amp; WhatsApp buttons <small>(new, desktop)</small></td>
+      <td>A desktop visitor who's ready to talk shouldn't have to look for the number.</td>
+      <td>Calls and WhatsApp chats are one click away at every scroll position, which means more calls.</td>
+      <td>Stacked in the bottom-right corner above the chat button. A soft pulse on the call button; the number appears on hover. On mobile they are hidden, because the action bar already does the job.</td>
+    </tr>
+    <tr>
+      <td>Chat assistant <small>(new)</small></td>
+      <td>Some visitors have a question ("What does it cost?", "Do you do SEO?") and won't fill in a form until it's answered.</td>
+      <td>Answers common questions instantly, at any hour, and can take a complete audit request inside the chat. That makes it a third way to capture leads, after the two forms. Chat leads go through the same <code>submitLead()</code> and are tracked separately as <code>chatbot-audit</code>.</td>
+      <td>Scripted, with no AI and no server, so it never invents answers. Menu buttons plus simple keyword matching for typed questions. Asks one question at a time (website → goal → name → phone) and checks the phone number. A greeting bubble appears once per visit after 7 seconds. On pricing it doesn't make up a figure; it points to the audit. Closes with Esc; full-screen on mobile.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Sections I removed, and why</h2>
+<table>
+  <thead><tr><th>Removed</th><th>Reason</th></tr></thead>
+  <tbody>
+    <tr><td>"We Love Talking About Brand Strategy" opening screen</td><td>It took up the whole first screen with no offer and no button. Replaced by the hero with the audit form.</td></tr>
+    <tr><td>"We are a Creative Digital Marketing Agency" + long About text with "ABOUT US" watermark</td><td>A dense block of text that visitors skim past. Its key points (full-service, Delhi, design and marketing together) now appear in the Services intro, the FAQ and the footer.</td></tr>
+    <tr><td>Logo grid with no captions</td><td>The images had no context. They now appear in the Work grid with brand names and types of work.</td></tr>
+    <tr><td>"Every Brand has a Story / Let's Showcase Yours" and the dark statement strip</td><td>Slogans that give no information and have no next step. The brand story is now told through the split-O idea.</td></tr>
+    <tr><td>"We don't just design visuals / We design experiences"</td><td>Another slogan block with no proof and no button.</td></tr>
+    <tr><td>"We Excel In" icon grid</td><td>Six icons with no explanation. Replaced by the Services section, which includes the sub-services.</td></tr>
+    <tr><td>Testimonial slider with dots</td><td>It hid the strongest numbers inside small cards, one at a time. Replaced by a bento grid that shows every quote and both result figures at once.</td></tr>
+    <tr><td>"Contact for Presentation Design" banner</td><td>It links to an external website (slidedeckdesigns.com), sending interested visitors away from the audit offer.</td></tr>
+    <tr><td>Footer links to Work and Blogs</td><td>Left out of this landing page so visitors stay focused on the audit. The service links are kept for SEO.</td></tr>
+  </tbody>
+</table>
+
+<h2>Facts, sources and placeholders</h2>
+<div class="concept">
+  <div>
+    <p><b>Real facts used</b> (from bonwic.com: home, contact-us.php, about-us.php and the six service pages):</p>
+    <ul>
+      <li>Services and sub-services, named as on the site.</li>
+      <li>Phone +91-92204 47211, social@bonwic.com, the Dwarka address, social links, the legal name.</li>
+      <li>Testimonials quoted word for word (three shortened with "…"); the 40% and 2x figures come only from those quotes.</li>
+      <li>Portfolio brands and images; the 4-phase process from the About page.</li>
+    </ul>
+    <p>I have not added any client names, ratings or numbers of my own.</p>
+  </div>
+  <div class="box">
+    <p><b>To confirm or fill in before launch</b> (marked <span class="ph">PLACEHOLDER</span> on the page):</p>
+    <ul>
+      <li>Google rating and review count, next to the hero form.</li>
+      <li>Project results (before/after) for the Work section.</li>
+      <li>Response time after a form is submitted (FAQ).</li>
+      <li>WhatsApp: the homepage uses 98104 67211, the contact page 92204 47211. I used 92204 47211 because it matches the phone number shown on the contact page.</li>
+      <li>Work labels (Brand identity, Packaging, Signage) are based on the images. They need confirming with Bonwic.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Build notes</h2>
+<ul>
+  <li><b>Stack:</b> HTML5, Bootstrap 5.3 (only the grid, mobile menu and FAQ accordion), one custom CSS file using CSS variables, and about 400 lines of plain JavaScript with no other libraries.</li>
+  <li><b>JavaScript:</b> header shadow and progress bar, active nav link, scroll reveals (IntersectionObserver), the rotating headline word, problem cards opening on tap, the "How it works" line that fills on scroll, 2-step form with validation, buttons that pre-fill the form, the short final form and the scripted chat assistant.</li>
+  <li><b>Form handling:</b> there is no backend in this assignment. <code>submitLead()</code> pushes an <code>audit_request</code> event to <code>dataLayer</code>, so Google Analytics or Ads can count conversions. In production it would POST to Bonwic's CRM or mail service.</li>
+  <li><b>Accessibility:</b> skip link, a label on every field, ARIA tabs with keyboard support, visible focus styles, alt text, and all animation turned off for users who prefer reduced motion.</li>
+  <li><b>Performance and SEO:</b> no large hero image (the visual is pure CSS), lazy-loaded portfolio images with fixed dimensions, a single H1, meta description and Open Graph tags, and JSON-LD <code>ProfessionalService</code> data with address and phone.</li>
+  <li><b>What to measure after launch:</b> form starts compared with completions (step 1 → step 2), clicks on phone and WhatsApp links, and scroll depth. Next test: A/B test the hero headline.</li>
+</ul>
+
+</div>
+</body>
+</html>
